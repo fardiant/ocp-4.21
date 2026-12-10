@@ -1,0 +1,104 @@
+```
+plan: hub-cluster
+force: false
+version: stable
+tag: "4.16.28"
+cluster: "hub"
+domain: 5g-deployment.lab
+api_ip: 192.168.125.10
+ingress_ip: 192.168.125.11
+disconnected: True
+disconnected_url: infra.5g-deployment.lab:9443
+disconnected_update: True
+disconnected_user: admin
+disconnected_password: r3dh4t1!
+disconnected_operators_version: v4.16-1777899690
+disconnected_prefix: openshift/release-images
+disconnected_operators_version: v4.16
+prega: False
+disconnected_operators:
+- name: local-storage-operator
+  channels:
+  - name: stable
+- name: odf-operator
+  channels:
+  - name: stable-4.16
+- name: cincinnati-operator
+  channels:
+  - name: v1
+- name: lifecycle-agent
+  channels:
+  - name: stable
+- name: redhat-oadp-operator
+  channels:
+  - name: stable-1.4
+- name: cluster-logging
+  channels:
+  - name: stable-6.2
+- name: loki-operator
+  channels:
+  - name: stable-6.2
+disconnected_extra_release: 4.16.28
+disk_size: 120
+extra_disks: [120]
+memory: 26000
+numcpus: 16
+ctlplanes: 3
+workers: 0
+metal3: true
+network: 5gdeploymentlab
+users_dev: developer
+users_devpassword: 'developer'
+users_admin: admin
+users_adminpassword: 'admin1234'
+apps:
+- users
+- local-storage-operator
+- odf-operator
+- cincinnati-operator
+vmrules:
+- hub-bootstrap:
+    nets:
+    - name: 5gdeploymentlab
+      mac: aa:aa:aa:aa:01:07
+- hub-ctlplane-0:
+    nets:
+    - name: 5gdeploymentlab
+      mac: aa:aa:aa:aa:01:01
+    - name: ptp-network
+      # sriov: true creates virtual igb ifaces with ptp support
+      sriov: true
+- hub-ctlplane-1:
+    nets:
+    - name: 5gdeploymentlab
+      mac: aa:aa:aa:aa:01:02
+    - name: ptp-network
+      sriov: true
+- hub-ctlplane-2:
+    nets:
+    - name: 5gdeploymentlab
+      mac: aa:aa:aa:aa:01:03
+    - name: ptp-network
+      sriov: true
+```
+
+```
+#oc-mirror
+https://mirror.openshift.com/pub/cgw/oc-mirror/latest/oc-mirror-rhel9-linux-amd64.tar.gz
+
+# offline registry download
+https://mirror.openshift.com/pub/cgw/mirror-registry/latest/mirror-registry-amd64.tar.gz
+
+# unpacked
+gunzip mirror-registry-amd64.tar.gz
+tar xfv mirror-registry-amd64.tar
+tar xfv oc-mirror-rhel9-linux-amd64.tar.gz
+
+# install
+./mirror-registry install --initUser admin --initPassword r3dh4t1! --quayHostname infra.5g-deployment.lab:9443
+
+cp ./quay-install/quay-rootCA/rootCA.pem /etc/pki/ca-trust/source/anchors/
+update-ca-trust
+podman login -u admin  infra.5g-deployment.lab:9443 -p r3dh4t1!
+
+```
