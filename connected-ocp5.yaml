@@ -26,6 +26,8 @@ apps:
 - users
 - openshift-gitops-operator
 - lvms-operator
+- advanced-cluster-management
+- lightspeed-operator
 vmrules:
 - hub-bootstrap:
     nets:
