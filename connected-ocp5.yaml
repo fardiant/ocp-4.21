@@ -28,6 +28,7 @@ apps:
 - lvms-operator
 - advanced-cluster-management
 - lightspeed-operator
+- ansible-automation-platform-operator
 vmrules:
 - hub-bootstrap:
     nets:
