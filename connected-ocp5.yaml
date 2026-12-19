@@ -10,7 +10,7 @@ ingress_ip: 192.168.125.11
 prega: False
 disk_size: 120
 extra_disks: [120]
-memory: 32000
+memory: 36000
 numcpus: 16
 ctlplanes: 3
 workers: 0
@@ -29,6 +29,8 @@ apps:
 - advanced-cluster-management
 - lightspeed-operator
 - ansible-automation-platform-operator
+- kubevirt-hyperconverged
+- mtv-operator
 vmrules:
 - hub-bootstrap:
     nets:
