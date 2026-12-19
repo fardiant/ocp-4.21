@@ -151,6 +151,8 @@ oc apply -f dap.yaml
 mkdir /root/.docker
 cp /root/openshift_pull.json /root/.docker/config.json
 
+cp ./quay-install/quay-rootCA/rootCA.pem /etc/pki/ca-trust/source/anchors/
+update-ca-trust
 
 podman pull registry.redhat.io/rhel10/postgresql-18
 podman tag registry.redhat.io/rhel10/postgresql-18:latest  infra.5g-deployment.lab:8443/rhel10/postgresql-18:latest
