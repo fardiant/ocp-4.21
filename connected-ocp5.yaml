@@ -1,7 +1,6 @@
 plan: hub-cluster
 force: false
 version: stable
-#disconnected_channel: fast
 tag: "5.0.0"
 cluster: "hub"
 domain: 5g-deployment.lab
