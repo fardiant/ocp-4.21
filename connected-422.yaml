@@ -1,7 +1,7 @@
 plan: hub-cluster
 force: false
 version: stable
-tag: "5.0.0"
+tag: "4.22"
 cluster: "hub"
 domain: 5g-deployment.lab
 api_ip: 192.168.125.10
@@ -20,33 +20,33 @@ users_devpassword: 'developer'
 users_admin: admin
 users_adminpassword: 'admin1234'
 lvms_devices:
-- /dev/vdb
+  - /dev/vdb
 apps:
-- users
-- openshift-gitops-operator
-- lvms-operator
-- lightspeed-operator
+  - users
+  - openshift-gitops-operator
+  - lvms-operator
+  - lightspeed-operator
 vmrules:
-- hub-bootstrap:
-    nets:
-    - name: 5gdeploymentlab
-      mac: aa:aa:aa:aa:01:07
-- hub-ctlplane-0:
-    nets:
-    - name: 5gdeploymentlab
-      mac: aa:aa:aa:aa:01:01
-    - name: ptp-network
-      # sriov: true creates virtual igb ifaces with ptp support
-      sriov: true
-- hub-ctlplane-1:
-    nets:
-    - name: 5gdeploymentlab
-      mac: aa:aa:aa:aa:01:02
-    - name: ptp-network
-      sriov: true
-- hub-ctlplane-2:
-    nets:
-    - name: 5gdeploymentlab
-      mac: aa:aa:aa:aa:01:03
-    - name: ptp-network
-      sriov: true
+  - hub-bootstrap:
+      nets:
+        - name: 5gdeploymentlab
+          mac: aa:aa:aa:aa:01:07
+  - hub-ctlplane-0:
+      nets:
+        - name: 5gdeploymentlab
+          mac: aa:aa:aa:aa:01:01
+        - name: ptp-network
+          # sriov: true creates virtual igb ifaces with ptp support
+          sriov: true
+  - hub-ctlplane-1:
+      nets:
+        - name: 5gdeploymentlab
+          mac: aa:aa:aa:aa:01:02
+        - name: ptp-network
+          sriov: true
+  - hub-ctlplane-2:
+      nets:
+        - name: 5gdeploymentlab
+          mac: aa:aa:aa:aa:01:03
+        - name: ptp-network
+          sriov: true
