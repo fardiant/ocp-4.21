@@ -26,7 +26,9 @@ dnf install ansible-core -y
 ```
 curl -L https://raw.githubusercontent.com/fardiant/ocp-4.21/refs/heads/main/create-cluster -o /root/create-cluster
 curl -L https://github.com/fardiant/ocp-4.21/raw/refs/heads/main/run-command.yml -o /root/run-command.yml
-curl -L https://raw.githubusercontent.com/fardiant/ocp-4.21/refs/heads/main/hub-4.21.8.yaml -o /root/hub.yml
+curl -L https://raw.githubusercontent.com/fardiant/ocp-4.21/refs/heads/main/hub-4.21.8.yaml -o /root/hub-4.21.8.yaml.yml
+curl -L https://raw.githubusercontent.com/fardiant/ocp-4.21/refs/heads/main/connected-ocp422.yaml -o /root/connected-ocp422.yaml
+curl -L https://raw.githubusercontent.com/fardiant/ocp-4.21/refs/heads/main/connected-ocp5.yaml -o /root/connected-ocp5.yaml
 ```
 # run the ansible
 ```
