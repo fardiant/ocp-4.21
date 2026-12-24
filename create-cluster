@@ -29,7 +29,7 @@ curl -sL https://raw.githubusercontent.com/RHsyseng/5g-ran-deployments-on-ocp-la
 touch /opt/dnsmasq/hosts.leases
 semanage fcontext -a -t dnsmasq_lease_t /opt/dnsmasq/hosts.leases
 restorecon /opt/dnsmasq/hosts.leases
-DNSS=$(cat /etc/resolv.conf|grep nameserver|head -1|awk '{print $2}')
+DNSS=$(cat /etc/resolv.conf|grep nameserver|grep -v 192|head -1|awk '{print $2}')
 sed -i "s/UPSTREAM_DNS/$DNSS/" /opt/dnsmasq/upstream-resolv.conf
 systemctl daemon-reload
 systemctl enable dnsmasq-virt
