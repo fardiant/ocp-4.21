@@ -1,7 +1,7 @@
 plan: hub-cluster
 force: false
 version: stable
-tag: "4.22"
+tag: "4.22.26"
 cluster: "hub"
 domain: 5g-deployment.lab
 api_ip: 192.168.125.10
