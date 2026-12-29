@@ -3,7 +3,7 @@ force: false
 version: stable
 tag: "4.22.26"
 
-cluster: "sno-seed"
+cluster: "sno"
 domain: 5g-deployment.lab
 
 api_ip: 192.168.125.130
@@ -42,7 +42,7 @@ vmrules:
         - name: 5gdeploymentlab
           mac: aa:aa:aa:aa:01:07
 
-  - sno-seed-ctlplane-0:
+  - sno-ctlplane-0:
       nets:
         - name: 5gdeploymentlab
           mac: aa:aa:aa:aa:01:132
