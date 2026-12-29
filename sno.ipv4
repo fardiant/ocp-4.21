@@ -1,0 +1,4 @@
+host-record=api-int.sno.5g-deployment.lab,192.168.125.130
+host-record=api.sno.5g-deployment.lab,192.168.125.130
+address=/apps.sno.5g-deployment.lab/192.168.125.131
+dhcp-host=aa:aa:aa:aa:01:132,sno-master-0,192.168.125.132
