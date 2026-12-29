@@ -6,8 +6,8 @@ tag: "4.22.26"
 cluster: "sno-seed"
 domain: 5g-deployment.lab
 
-api_ip: 192.168.125.30
-ingress_ip: 192.168.125.30
+api_ip: 192.168.125.130
+ingress_ip: 192.168.125.131
 
 prega: False
 
