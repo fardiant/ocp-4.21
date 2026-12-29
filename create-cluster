@@ -9,8 +9,8 @@ systemctl enable libvirtd --now
 dnf -y install bash-completion vim jq tar git ipcalc pip https://github.com/RHsyseng/5g-ran-deployments-on-ocp-lab/releases/download/4.21/kcli-99.0.0.git.202602040650.86cacd3-0.el9.x86_64.rpm
 pip install pyopenssl
 
-kcli download oc -P version=stable -P tag='4.21'
-kcli download kubectl -P version=latest -P tag='4.21'
+kcli download oc -P version=stable -P tag='4.22'
+kcli download kubectl -P version=latest -P tag='4.22'
 mv kubectl oc /usr/bin/
 
 kcli create network -c 192.168.125.0/24 -P dns=false -P dhcp=false --domain 5g-deployment.lab 5gdeploymentlab
