@@ -45,6 +45,6 @@ vmrules:
   - sno-seed-ctlplane-0:
       nets:
         - name: 5gdeploymentlab
-          mac: aa:aa:aa:aa:02:01
+          mac: aa:aa:aa:aa:01:132
         - name: ptp-network
           sriov: true
