@@ -23,9 +23,11 @@ lvms_devices:
   - /dev/vdb
 apps:
   - users
-  - openshift-gitops-operator
   - lvms-operator
-  - lightspeed-operator
+  - advanced-cluster-management
+  - kubevirt-hyperconverged
+  - metallb-operator
+  - kubernetes-nmstate-operator
 vmrules:
   - hub-bootstrap:
       nets:
