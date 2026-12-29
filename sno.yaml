@@ -40,7 +40,7 @@ vmrules:
   - hub-bootstrap:
       nets:
         - name: 5gdeploymentlab
-          mac: aa:aa:aa:aa:01:07
+          mac: aa:aa:aa:aa:01:40
 
   - sno-ctlplane-0:
       nets:
