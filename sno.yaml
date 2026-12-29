@@ -14,8 +14,8 @@ prega: False
 disk_size: 120
 extra_disks: [120]
 
-memory: 36000
-numcpus: 16
+memory: 24000
+numcpus: 10
 
 # Single Node OpenShift
 ctlplanes: 1
