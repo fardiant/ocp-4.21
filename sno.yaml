@@ -1,0 +1,50 @@
+plan: sno-cluster
+force: false
+version: stable
+tag: "4.22.26"
+
+cluster: "sno-seed"
+domain: 5g-deployment.lab
+
+api_ip: 192.168.125.30
+ingress_ip: 192.168.125.30
+
+prega: False
+
+disk_size: 120
+extra_disks: [120]
+
+memory: 36000
+numcpus: 16
+
+# Single Node OpenShift
+ctlplanes: 1
+workers: 0
+
+metal3: true
+network: 5gdeploymentlab
+
+users_dev: developer
+users_devpassword: 'developer'
+users_admin: admin
+users_adminpassword: 'admin1234'
+
+lvms_devices:
+  - /dev/vdb
+
+apps:
+  - users
+  - lvms-operator
+
+vmrules:
+  - hub-bootstrap:
+      nets:
+        - name: 5gdeploymentlab
+          mac: aa:aa:aa:aa:01:07
+
+  - sno-seed-ctlplane-0:
+      nets:
+        - name: 5gdeploymentlab
+          mac: aa:aa:aa:aa:02:01
+        - name: ptp-network
+          sriov: true
